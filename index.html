@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Anderson</title>
+<meta name="description" content="Nathan Anderson. Research in dynamical systems, network inference, and decision-making in complex systems. University of Nevada, Las Vegas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ink: #151A22;
+    --muted: #4A5462;
+    --rule: #D8DDE4;
+    --band: #101828;
+    --band-text: #E4E9F0;
+    --band-muted: #AEB8C6;
+    --band-line: #5B6B80;
+    --accent: #A3243B;
+    --accent-dark: #7A1B2C;
+    --tint: #F7F2F3;
+    --panel: #F4F6F9;
+    --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .mono { font-family: var(--mono); }
+
+  /* top band */
+  .band { background: var(--band); color: #FFFFFF; padding: 52px 0 48px; }
+  .band .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .band .where {
+    margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--band-muted);
+  }
+  .band h1 { margin: 0; font-size: 48px; line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; }
+  .band .interests { margin: 0; max-width: 760px; font-size: 19px; line-height: 1.5; color: var(--band-text); }
+  .band nav { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; font-family: var(--mono); font-size: 14px; }
+  .band nav a {
+    padding: 11px 16px; border: 1px solid var(--band-line); color: #FFFFFF; text-decoration: none;
+  }
+  .band nav a:hover { border-color: #FFFFFF; color: #FFFFFF; }
+  .band nav a:focus-visible { outline-color: #FFFFFF; }
+
+  /* body */
+  main { padding-top: 52px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 52px; }
+  section > h2 {
+    margin: 0 0 4px; display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 600;
+  }
+  section > h2 .num { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--accent); }
+
+  .project {
+    display: grid; grid-template-columns: 170px minmax(0, 1fr) 250px; gap: 24px 28px;
+    padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--rule);
+  }
+  .project.nofig { grid-template-columns: 170px minmax(0, 1fr); }
+  .project .side { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .project .text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .project h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
+  .project p { margin: 0; }
+  .project .result { padding: 10px 12px; background: var(--tint); font-family: var(--mono); font-size: 14px; }
+  .project .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--mono); font-size: 14px; }
+  .project .links a { padding: 8px 0; }
+  .project figure { margin: 0; }
+  .project figure a { display: block; border: 1px solid var(--rule); background: var(--panel); padding: 8px; }
+  .project figure img { display: block; width: 100%; height: auto; }
+  .project figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+  .rows { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 28px; }
+  .row .key { font-family: var(--mono); font-size: 13px; line-height: 1.9; color: var(--muted); }
+
+  footer { padding-top: 20px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .project { grid-template-columns: 170px minmax(0, 1fr); }
+    .project figure { grid-column: 2; max-width: 420px; }
+  }
+  @media (max-width: 640px) {
+    .band { padding: 36px 0 32px; }
+    .band h1 { font-size: 38px; }
+    .band .interests { font-size: 17px; }
+    .project, .project.nofig, .row { grid-template-columns: minmax(0, 1fr); }
+    .project figure { grid-column: 1; }
+    .project .side br { display: none; }
+    .project .side span ~ span::before { content: " · "; }
+    .row .key { line-height: 1.5; }
+  }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <p class="where">Mathematics and Economics · University of Nevada, Las Vegas</p>
+    <h1>Nathan Anderson</h1>
+    <p class="interests">I use mathematical methods from complexity science, including dynamical systems, bifurcation theory, and network science, to study systems where established methods leave gaps. My work so far estimates the structure of such systems from data and characterizes the dynamics of minimal models. I am extending it to how decision-makers inside these systems should act. My applications so far are to economic systems.</p>
+    <nav aria-label="Links">
+      <a href="files/Nathan-Anderson-CV.pdf">CV (PDF)</a>
+      <a href="https://github.com/ande3nat">GitHub</a>
+      <a href="https://orcid.org/0009-0006-6308-2842">ORCID</a>
+      <a href="mailto:ande3nat@gmail.com">ande3nat@gmail.com</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="research">
+    <h2 id="research"><span class="num">01</span>Research</h2>
+
+    <article class="project">
+      <p class="side"><span>Sole author</span><br><span>Completed</span><br><span>Under submission</span></p>
+      <div class="text">
+        <h3>The Structure and Dynamics of a Directed Influence Network of the US State Economies</h3>
+        <p>Directed networks among the 50 state economies, built from Granger-causality tests over 444 rolling windows, with false discovery rate control, null models designed for each property tested, and a wild bootstrap.</p>
+        <p class="result">437 → 9 connections in one window once false discoveries are controlled</p>
+        <p class="links">
+          <a href="files/Anderson-State-Influence-Network.pdf">Paper (PDF)</a>
+          <a href="https://github.com/ande3nat/state-influence-network">Code</a>
+          <a href="files/Anderson-Symposium-Talk-2026.pdf">Slides (PDF)</a>
+        </p>
+      </div>
+      <figure>
+        <a href="images/network-edges-by-window.png"><img src="images/network-edges-by-window.png" width="1110" height="530" alt="Line chart of the number of network edges in each ten-year window from 1990 to 2026. The conventional count stays near 400 in calm periods and rises above 1,000 in crisis periods. The count after false discovery control stays near zero in calm periods."></a>
+        <figcaption>Edges per ten-year window: conventional count (solid) and after false discovery control (dashed).</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <p class="side"><span>With Pushkin Kachroo</span><br><span>Manuscript in preparation</span></p>
+      <div class="text">
+        <h3>Dynamics-Based Discrimination of Money Creation Theories: Loanable Funds and Endogenous Money Models</h3>
+        <p>Two three-dimensional nonlinear systems that share one equilibrium and differ only in how credit is created. Under the loanable funds model, the policy gain is absent from the characteristic polynomial. Under the endogenous money model, the equilibrium is lost through a subcritical Hopf bifurcation.</p>
+        <p class="result">34.2% of the policy region unstable under one model, none under the other</p>
+        <p class="links">
+          <a href="files/Anderson-Kachroo-EM-LF-Working-Draft.pdf">Working draft (PDF), December 2026</a>
+          <a href="https://github.com/ande3nat/em-lf-closure-discrimination">Code (in progress)</a>
+        </p>
+      </div>
+      <figure>
+        <a href="images/emlf-policy-plane.png"><img src="images/emlf-policy-plane.png" width="800" height="600" alt="Plot of the policy plane with the leverage-leaning gain on the horizontal axis and the output-gap gain on the vertical axis. A line divides the plane into a region where both models are stable and a region where the endogenous money model is unstable."></a>
+        <figcaption>Policy plane: the stability boundary under endogenous money.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project nofig">
+      <p class="side"><span>With Frédéric Marazzato</span><br><span>Research assistant and co-author</span><br><span>2026 to present</span></p>
+      <div class="text">
+        <h3>Exact-arithmetic computation in metric geometry</h3>
+        <p>A pure mathematics project in metric geometry that combines an exact-arithmetic implementation with computational experiments. Details will be posted on publication.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="presentations">
+    <h2 id="presentations"><span class="num">02</span>Presentations</h2>
+    <div class="rows">
+      <div class="row"><span class="key">2026-11-20</span><span>Podium presentation, UNLV Fall 2026 Undergraduate Symposium</span></div>
+      <div class="row"><span class="key">2026-11-19</span><span>Research seminar, Department of Economics, UNLV</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="honors">
+    <h2 id="honors"><span class="num">03</span>Honors and affiliations</h2>
+    <div class="rows">
+      <div class="row"><span class="key">2025 to 2026</span><span>Economics Student of the Year, UNLV</span></div>
+      <div class="row"><span class="key">Member</span><span>Society for Industrial and Applied Mathematics, student member</span></div>
+      <div class="row"><span class="key">Courses</span><span>Santa Fe Institute, Complexity Explorer</span></div>
+    </div>
+  </section>
+
+  <footer>Last updated December 2026</footer>
+</main>
+
+</body>
+</html>
